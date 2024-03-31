@@ -215,12 +215,18 @@ e_Ret screen_CreateWindow(bool bFullscreen)
 {
     char sTitle[] = APP_NAME " - " VERSION;
     int iFlags = SDL_WINDOW_SHOWN;
+    int iWidth = SCREEN_WIDTH;
+    int iHeigth = SCREEN_HEIGHT;
     
     if (bFullscreen){
         iFlags = SDL_WINDOW_FULLSCREEN;
+        SDL_DisplayMode DM;
+        SDL_GetCurrentDisplayMode(0, &DM);
+        iWidth = DM.w;
+        iHeigth = DM.h;
     }
 
-    gptWindow = SDL_CreateWindow(sTitle, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, SCREEN_WIDTH, SCREEN_HEIGHT, iFlags);
+    gptWindow = SDL_CreateWindow(sTitle, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, iWidth, iHeigth, iFlags);
     if (gptWindow == NULL) {
         printf("Janela nao pode ser criada! SDL_Error: %s\n", SDL_GetError());
         return RET_INIT_ERROR;

@@ -103,6 +103,12 @@ bool collision_CheckVector(t_Position * tPositionEntity)
         return false;
     }
 
+    if ((tPositionEntity->iPosX < 0)
+    ||  (tPositionEntity->iPosX > SCREEN_WIDTH - (tCollisionBlock.iPosX + tCollisionBlock.iWidth))
+    ){
+        return true;
+    }  
+
     for (int iRow = 0; iRow < NUM_ROWS; iRow++)
     {
         for (int iColumn = 0; iColumn < NUM_COLUMNS; iColumn++)

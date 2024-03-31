@@ -25,7 +25,7 @@
 #define FPS             60
 #define FRAME_DELAY     1000 / FPS
 
-#define SCREEN_WIDTH    800
+#define SCREEN_WIDTH    1280
 #define SCREEN_HEIGHT   640
 
 #define TEXTURE_PLAYER  "player.png"

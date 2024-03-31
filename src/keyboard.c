@@ -67,6 +67,10 @@ e_Ret keyboard_HandleEvents(void)
                 gtPlayerObject.tSprite.eAnimation = ANIM_WALK;
                 gtPlayerObject.tSprite.eFlip = SDL_FLIP_NONE;
                 break;
+            case SDL_SCANCODE_Q:
+                control_SetRunning(false);
+                printf("Encerrando o jogo!\n");
+                return RET_ABORT;
             default:
                 break;
         }
