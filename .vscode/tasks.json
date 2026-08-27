@@ -5,6 +5,11 @@
             "label": "build",
             "type": "shell",
             "command": "make clean all",
+            "options": {
+                "env": {
+                    "PATH": "C:\\devkit\\w64devkit\\bin;${env:PATH}"
+                }
+            },
             "group": {
                 "kind": "build",
                 "isDefault": true

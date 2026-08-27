@@ -34,7 +34,8 @@ CFLAGS := -Wall -Wextra -I$(INC_DIR) ${DEFS}
 # SDL2: 		https://github.com/libsdl-org/SDL/releases/tag/release-2.30.1
 # SDL2_ttf: 	https://github.com/libsdl-org/SDL_ttf/releases/tag/release-2.22.0
 # SDL2_image: 	https://github.com/libsdl-org/SDL_image/releases/tag/release-2.8.2
-# usar o pacote "SDL2_XXX_devel_V.V.V_mingw.zip" e a variante "x86_64-w64-mingw32"
+# usar o pacote "SDL2_XXX_devel_V.V.V_mingw.zip" e a variante "i686-w64-mingw32"
+# (libs em lib/ e DLLs em res/ sao 32-bit; toolchain esperado: w64devkit, variante x86)
 LDFLAGS := -L$(LIB_DIR) -lSDL2 -lSDL2_ttf -lSDL2_image
 
 # Files
@@ -51,7 +52,7 @@ all: $(BUILD_DIR)/${PROJECT}
 	@${ECHO} "+---------------------------------------------------"
 	@$(MKDIR) $(OUTPUT_DIR)
 	@$(CP) -r $(RES_DIR)/* $(OUTPUT_DIR)
-	@$(MV) $(BUILD_DIR)/$(PROJECT) $(OUTPUT_DIR)/$(PROJECT)_$(APP_VERSION)
+	@$(MV) $(BUILD_DIR)/$(PROJECT).exe $(OUTPUT_DIR)/$(PROJECT)_$(APP_VERSION).exe
 
 $(BUILD_DIR)/${PROJECT}: $(OBJ_FILES) | $(BUILD_DIR)
 	$(CC) $^ -o $@.exe $(LDFLAGS)
