@@ -50,17 +50,12 @@ e_Ret keyboard_HandleEvents(void)
         switch (geLastKey)
         {
             case SDL_SCANCODE_W:
-                ptPlayerVelocity.iVelocityY = -1;
-                gtPlayerObject.tSprite.eAnimation = ANIM_WALK;
+                physics_Jump();
                 break;
             case SDL_SCANCODE_A:
                 ptPlayerVelocity.iVelocityX = -1;
                 gtPlayerObject.tSprite.eAnimation = ANIM_WALK;
                 gtPlayerObject.tSprite.eFlip = SDL_FLIP_HORIZONTAL;
-                break;
-            case SDL_SCANCODE_S:
-                ptPlayerVelocity.iVelocityY = 1;
-                gtPlayerObject.tSprite.eAnimation = ANIM_WALK;
                 break;
             case SDL_SCANCODE_D:
                 ptPlayerVelocity.iVelocityX = 1;
@@ -80,16 +75,8 @@ e_Ret keyboard_HandleEvents(void)
     {
         geLastKey = gtEvent.key.keysym.scancode;
         switch (geLastKey){
-            case SDL_SCANCODE_W:
-                ptPlayerVelocity.iVelocityY = 0;
-                gtPlayerObject.tSprite.eAnimation = ANIM_IDLE;
-                break;
             case SDL_SCANCODE_A:
                 ptPlayerVelocity.iVelocityX = 0;
-                gtPlayerObject.tSprite.eAnimation = ANIM_IDLE;
-                break;
-            case SDL_SCANCODE_S:
-                ptPlayerVelocity.iVelocityY = 0;
                 gtPlayerObject.tSprite.eAnimation = ANIM_IDLE;
                 break;
             case SDL_SCANCODE_D:
@@ -100,12 +87,9 @@ e_Ret keyboard_HandleEvents(void)
                 break;
         }
     }
-    
-    if (geLastKey == SDL_SCANCODE_W ||
-        geLastKey == SDL_SCANCODE_A ||
-        geLastKey == SDL_SCANCODE_S ||
-        geLastKey == SDL_SCANCODE_D ){
-    
+
+    if (ptPlayerVelocity.iVelocityX != 0)
+    {
         eRet = entity_UpdateVelocity(&ptPlayerVelocity);
         if (eRet != RET_OK && eRet != RET_COLLISION){
             printf("Erro ao gerenciar velocidade!\n");

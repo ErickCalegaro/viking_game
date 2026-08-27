@@ -17,6 +17,7 @@
 #include "sprite.h"
 
 #include "level_1.h"
+#include "physics.h"
 
 /*****************************************************************************
  * Preprocessor Macros and Defines

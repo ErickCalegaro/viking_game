@@ -75,7 +75,7 @@ static e_Ret main_Init(void)
         return eRet;
     }
     
-    eRet = screen_CreateWindow(true);
+    eRet = screen_CreateWindow(false);
     if (eRet){
         printf("Janela principal nao pode ser criada!\n");
         return eRet;
